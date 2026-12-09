@@ -1,0 +1,85 @@
+/*
+ * Ordem das camadas: as do Chakra (reset, tokens, recipes) ficam antes de
+ * "utilities", para que as classes do Tailwind sempre vençam os estilos
+ * padrão dos componentes Chakra.
+ */
+@layer theme, base, reset, tokens, recipes, components, utilities;
+
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+ * Tokens do protótipo "Cantinho da Leitura" (Figma)
+ * Geram utilitários: bg-fundo, text-tinta, bg-menta, font-titulo,
+ * rounded-cartao, shadow-cartao, etc.
+ * ------------------------------------------------------------------ */
+@theme {
+  /* Superfícies */
+  --color-fundo: #f5ebdd;
+  --color-creme: #fff8ee;
+
+  /* Texto e traços */
+  --color-tinta: #5b4636;
+  --color-tinta-suave: #7a6352;
+
+  /* Pastéis */
+  --color-menta: #d6ead0;
+  --color-ceu: #d3e0f2;
+  --color-pessego: #f9d5c7;
+  --color-lavanda: #e3d4f0;
+  --color-sol: #f7e3a3;
+  --color-coral: #f2c1b6;
+
+  /* Faixas etárias (inferido — confirmar no Figma) */
+  --color-faixa-3a5: var(--color-pessego);
+  --color-faixa-6a8: var(--color-menta);
+  --color-faixa-9a12: var(--color-ceu);
+
+  /* Status do livro e bordas (Figma) */
+  --color-disponivel: #9fcb8f;
+  --color-emprestado: #e59a8a;
+  --color-borda: #e9d8c2;
+
+  /* Medalhas (inferido — confirmar no Figma) */
+  --color-ouro: #f7e3a3;
+  --color-prata: #e4e1dc;
+  --color-bronze: #f2c1b6;
+
+  /* Tipografia */
+  --font-titulo: "Baloo 2", system-ui, sans-serif;
+  --font-texto: "Quicksand", system-ui, sans-serif;
+
+  /* Formas */
+  --radius-cartao: 24px;
+  --radius-pilula: 9999px;
+  --shadow-cartao: 0 6px 16px -6px rgb(91 70 54 / 0.18);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100svh;
+  }
+
+  body {
+    @apply bg-fundo text-tinta font-texto antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-titulo font-bold;
+  }
+}
+
+/*
+ * Avisos (react-toastify). Fora de camada e com :root:root para vencer
+ * as variáveis que a biblioteca injeta em :root.
+ */
+:root:root {
+  --toastify-color-light: var(--color-creme);
+  --toastify-text-color-light: var(--color-tinta);
+  --toastify-font-family: var(--font-texto);
+  --toastify-toast-bd-radius: var(--radius-cartao);
+  --toastify-toast-width: 380px;
+}
